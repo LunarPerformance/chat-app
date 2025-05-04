@@ -151,7 +151,7 @@ pipeline {
                     serverUrl: 'https://192.168.1.40:6443',
                     ]) { 
                         sh '''
-                            sleep 5
+                            sleep 8
                             kubectl get nodes
                             kubectl get pods -n jenkins-agent
                             kubectl get services -n jenkins-agent
