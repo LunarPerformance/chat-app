@@ -349,22 +349,15 @@ exports.addGroupMember = async (req, res) => {
 
     const updatedGroup = await Group.findById(groupId);
     
-    // Extract member IDs from the members array
     const memberIds = updatedGroup.members.map(member => member.userId);
 
-    // Get group member details
     const memberDetails = await User.find(
       { _id: { $in: memberIds } },
       'username email image'
     );
 
-    // Get admin details
     const admin = await User.findById(updatedGroup.createdBy, 'username email image');
-
-    // Get message count for this group
     const messageCount = await Message.countDocuments({ groupId: updatedGroup._id });
-
-    // Map member details to include role information
     const membersWithRoles = memberDetails.map(member => {
       const memberInfo = updatedGroup.members.find(m => m.userId.toString() === member._id.toString());
       return {
@@ -377,7 +370,6 @@ exports.addGroupMember = async (req, res) => {
       };
     });
 
-    // Prepare the response data
     const groupData = {
       _id: updatedGroup._id,
       groupName: updatedGroup.groupName,

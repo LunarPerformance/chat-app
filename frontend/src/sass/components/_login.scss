@@ -63,21 +63,4 @@
       }
     }
   }
-  .footer {
-    position: absolute;
-    bottom: 15px;
-    width: 100%;
-    text-align: center;
-    color: #17d962;
-    font-size: 14px;
-    
-    .contact-info {
-      margin-top: 5px;
-      font-weight: bold;
-      
-      &::before {
-        content: "For account activation approval, call 0946776036";
-      }
-    }
-  }
 }
