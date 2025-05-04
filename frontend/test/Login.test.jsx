@@ -265,7 +265,7 @@ describe('Login Component', () => {
     renderLoginComponent();
 
     const registerLink = screen.getByText("Don't have any Account");
-    expect(registerLink.closest('a')).toHaveAttribute('href', '/messenger/register');
+    expect(registerLink.closest('a')).toHaveAttribute('href', '/register');
   });
 
   test('prevents submission with empty fields', () => {
