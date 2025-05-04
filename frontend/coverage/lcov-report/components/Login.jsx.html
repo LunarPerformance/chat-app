@@ -169,7 +169,15 @@
 <a name='L104'></a><a href='#L104'>104</a>
 <a name='L105'></a><a href='#L105'>105</a>
 <a name='L106'></a><a href='#L106'>106</a>
-<a name='L107'></a><a href='#L107'>107</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -205,15 +213,11 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">18x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -224,6 +228,18 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -311,15 +327,11 @@ const Login = () =&gt; {
       dispatch({ type: SUCCESS_MESSAGE_CLEAR });
     }
     if (error) {
-      // Handle different error formats
       if (Array.isArray(error)) {
-        // If error is already an array
         error.forEach(err =&gt; alert.error(err));
       } else if (typeof error === 'string') {
-        // If error is a string
         alert.error(error);
       } else <span class="missing-if-branch" title="else path not taken" >E</span>if (typeof error === 'object') {
-        // If error is an object with errorMessage property
         if (error.errorMessage &amp;&amp; Array.isArray(error.errorMessage)) {
           error.errorMessage.forEach(err =&gt; alert.error(err));
         } else <span class="missing-if-branch" title="else path not taken" >E</span>{
@@ -330,53 +342,65 @@ const Login = () =&gt; {
     }
   });
   return (
-    &lt;div className="register"&gt;
-      &lt;div className="card"&gt;
-        &lt;div className="card-header"&gt;
-          &lt;h3&gt;Login&lt;/h3&gt;
+    &lt;&gt;
+      &lt;div className="register"&gt;
+        &lt;div className="card"&gt;
+          &lt;div className="card-header"&gt;
+            &lt;h3&gt;Login&lt;/h3&gt;
+          &lt;/div&gt;
+&nbsp;
+          &lt;div className="card-body"&gt;
+            &lt;form onSubmit={login}&gt;
+              &lt;div className="form-group"&gt;
+                &lt;label htmlFor="email"&gt;Email&lt;/label&gt;
+                &lt;input
+                  type="email"
+                  onChange={inputHandle}
+                  name="email"
+                  value={state.email}
+                  className="form-control"
+                  placeholder="Email"
+                  id="email"
+                /&gt;
+              &lt;/div&gt;
+&nbsp;
+              &lt;div className="form-group"&gt;
+                &lt;label htmlFor="password"&gt;Password&lt;/label&gt;
+                &lt;input
+                  type="password"
+                  onChange={inputHandle}
+                  name="password"
+                  value={state.password}
+                  className="form-control"
+                  placeholder="Password"
+                  id="password"
+                /&gt;
+              &lt;/div&gt;
+&nbsp;
+              &lt;div className="form-group"&gt;
+                &lt;input type="submit" value="login" className="btn" /&gt;
+              &lt;/div&gt;
+&nbsp;
+              &lt;div className="form-group"&gt;
+                &lt;span&gt;
+                  &lt;Link to="/register"&gt; Don't have any Account &lt;/Link&gt;
+                &lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/form&gt;
+          &lt;/div&gt;
         &lt;/div&gt;
-&nbsp;
-        &lt;div className="card-body"&gt;
-          &lt;form onSubmit={login}&gt;
-            &lt;div className="form-group"&gt;
-              &lt;label htmlFor="email"&gt;Email&lt;/label&gt;
-              &lt;input
-                type="email"
-                onChange={inputHandle}
-                name="email"
-                value={state.email}
-                className="form-control"
-                placeholder="Email"
-                id="email"
-              /&gt;
-            &lt;/div&gt;
-&nbsp;
-            &lt;div className="form-group"&gt;
-              &lt;label htmlFor="password"&gt;Password&lt;/label&gt;
-              &lt;input
-                type="password"
-                onChange={inputHandle}
-                name="password"
-                value={state.password}
-                className="form-control"
-                placeholder="Password"
-                id="password"
-              /&gt;
-            &lt;/div&gt;
-&nbsp;
-            &lt;div className="form-group"&gt;
-              &lt;input type="submit" value="login" className="btn" /&gt;
-            &lt;/div&gt;
-&nbsp;
-            &lt;div className="form-group"&gt;
-              &lt;span&gt;
-                &lt;Link to="/messenger/register"&gt; Don't have any Account &lt;/Link&gt;
-              &lt;/span&gt;
-            &lt;/div&gt;
-          &lt;/form&gt;
-        &lt;/div&gt;
+        {/* &lt;Footer /&gt; */}
       &lt;/div&gt;
-    &lt;/div&gt;
+      &lt;div className="footer"&gt;
+        &lt;h3&gt;
+          &lt;b&gt;RTLUNAR APP&lt;/b&gt;
+        &lt;/h3&gt;
+        &lt;span&gt;
+          Call &lt;b&gt;🇻🇳(+84) 946776036 &lt;/b&gt; for account access
+        &lt;/span&gt;
+        &lt;h5&gt;© 2025 RTLunar Chat App&lt;/h5&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
   );
 };
 &nbsp;
@@ -388,7 +412,7 @@ export default Login;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-04-12T16:26:23.609Z
+                at 2025-05-04T04:56:45.189Z
             </div>
         <script src="../prettify.js"></script>
         <script>
