@@ -1,10 +1,4 @@
-<<<<<<< HEAD
-#  DO AN TTTN: XÂY DỰNG WESITE ỨNG DỤNG NHẮN TIN TRỰC TUYẾN RTLUNAR
-## SV: ĐOÀN VÕ HIẾU NGHĨA
-## LOP: 21CNTT4
-=======
 # XÂY DỰNG WESITE ỨNG DỤNG NHẮN TIN TRỰC TUYẾN RTLUNAR
 ## SV: ĐOÀN VÕ HIẾU NGHĨA
 ## STT: 183
 ## LOP: 21CNTT4
->>>>>>> 792811b (update footer)
