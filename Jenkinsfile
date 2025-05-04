@@ -61,15 +61,15 @@ pipeline {
             }
             post {
                 always {
-                    publishHTML([
-                        allowMissing: false,
-                        alwaysLinkToLastBuild: true,
-                        keepAll: true,
-                        reportDir: 'frontend/test-reports',
-                        reportFiles: 'test-report.html',
-                        reportName: 'Frontend Test Report',
-                        reportTitles: 'Chat App Test Results'
-                    ])
+                    // publishHTML([
+                    //     allowMissing: false,
+                    //     alwaysLinkToLastBuild: true,
+                    //     keepAll: true,
+                    //     reportDir: 'frontend/test-reports',
+                    //     reportFiles: 'test-report.html',
+                    //     reportName: 'Frontend Test Report',
+                    //     reportTitles: 'Chat App Test Results'
+                    // ])
                     
                     // Publish code coverage
                     publishHTML([
@@ -153,7 +153,6 @@ pipeline {
                         sh '''
                             sleep 5
                             kubectl get nodes
-                            
                             kubectl get pods -n jenkins-agent
                             kubectl get services -n jenkins-agent
                             echo "congratulations you was deploy success"
