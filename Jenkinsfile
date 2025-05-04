@@ -151,15 +151,15 @@ pipeline {
                     serverUrl: 'https://192.168.1.40:6443',
                     ]) { 
                         sh '''
-                            sleep 8
+                            sleep 5
                             kubectl get nodes
+                            
                             kubectl get pods -n jenkins-agent
                             kubectl get services -n jenkins-agent
                             echo "congratulations you was deploy success"
                         '''
-
-       }
-            }
+                        }
+                }
         }
     }
 }
