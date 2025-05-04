@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mongodb-credentials
+  namespace: jenkins-agent
+type: Opaque
+data:
+  MONGO_URI: bW9uZ29kYitzcnY6Ly9uZ2hpYWRvYW4zNjk6V29XMTIxMzE1QGRhdGFiYXNlLWFwcC5tb25nb2NsdXN0ZXIuY29zbW9zLmF6dXJlLmNvbS9jaGF0LWFwcD90bHM9dHJ1ZSZhdXRoTWVjaGFuaXNtPVNDUkFNLVNIQS0yNTYmcmV0cnl3cml0ZXM9ZmFsc2UmbWF4SWRsZVRpbWVNUz0xMjAwMDA=

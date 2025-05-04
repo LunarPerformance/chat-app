@@ -1,0 +1,202 @@
+.message-show {
+  height: 100%;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-flow: column;
+  &::-webkit-scrollbar {
+    overflow: hidden;
+  }
+  .friend_connect {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    color: var(--text-color);
+    img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+    h3 {
+      margin-top: 10px;
+    }
+  }
+  .my-message {
+    display: flex;
+    flex-flow: column;
+    .my-text {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      max-width: 320px;
+      flex-direction: column;
+      img {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin-right: 10px;
+      }
+
+      span {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        margin: 3px 0px 0px 0px;
+        color: var(--text-color);
+      }
+      .my {
+        background-color: var(--my-message-bg);
+        color: var(--text-white);
+      }
+      .message-text {
+        text-align: end;
+        padding: 10px;
+        border-radius: 10px;
+        max-width: 320px;
+        img {
+          width: 220px;
+          height: 270px;
+          margin-right: 0px;
+          border-radius: 5px;
+          overflow: hidden;
+          object-fit: cover;
+        }
+      }
+    }
+    .time {
+      align-self: end;
+      padding: 5px 0px;
+      color: #727272d9;
+      font-size: 12px;
+    }
+  }
+  /* Add to your CSS file */
+  .fd-message .image-message-time {
+    height: 40px;
+    width: 40px;
+    display: flex;
+    flex-flow: column;
+    align-items: start;
+    .sender-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 10px;
+    }
+  }
+
+  .fd-message .message-time {
+    .time {
+      align-self: end;
+      padding: 5px 0px;
+      color: #727272d9;
+      font-size: 12px;
+    }
+  }
+  .sender-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0984e3;
+    margin-bottom: 4px;
+  }
+  /* Add to your CSS file */
+  .fd-message {
+    .message-text {
+      padding: 8px;
+      color: #fff;
+      background-color: #017aff;
+      font-size: 14px;
+      font-weight: 400;
+    }
+  }
+  .sender-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #0086ff;
+    margin-bottom: 3px;
+  }
+
+  .group_connect {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+  }
+
+  .group_connect h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .group_connect p {
+    color: #777;
+  }
+  .fd-message {
+    display: flex;
+    flex-flow: row;
+    .fd-text {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      max-width: 320px;
+      .fd {
+        background-color: var(--fd-message-bg);
+        color: var(--text-color);
+      }
+      .message-text {
+        text-align: start;
+        border-radius: 10px;
+        img {
+          width: 220px;
+          height: 270px;
+          margin-right: 0px;
+          border-radius: 5px;
+          overflow: hidden;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+}
+.image-message-time {
+  height: 100%;
+  img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 10px;
+  }
+}
+.image-message {
+  align-self: end;
+  img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 10px;
+  }
+  .message-text {
+    padding: 8px;
+    color: #fff;
+    background-color: #017aff;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .time {
+    align-self: end;
+    padding: 5px 0px;
+    color: #727272d9;
+    font-size: 12px;
+  }
+}
+.typing-message {
+  padding: 0px 10px;
+}

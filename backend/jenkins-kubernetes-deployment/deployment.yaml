@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-app-backend
+  namespace: jenkins-agent
+spec:
+  selector:
+    matchLabels:
+      app: chat-app-backend
+      tier: backend
+      track: stable
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: chat-app-backend
+        tier: backend
+        track: stable
+    spec:
+      volumes:
+        - name: file-server-volume
+          hostPath:
+            path: /nfs/media/images
+            type: Directory
+      containers:
+        - name: chat-app-backend
+          image: IMAGE_PLACEHOLDER
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: NEW_PATH
+              value: "/media"
+            - name: DIR_PATH
+              value:
+            - name: SECRET
+              value: "NGHIADOAN369"
+            - name: TOKEN_EXP
+              value: "30m"
+            - name: COOKIE_EXP
+              value: "7"
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-credentials
+                  key: MONGO_URI
+          resources:
+            requests:
+              cpu: "100m"
+          volumeMounts:
+            - name: file-server-volume
+              mountPath: /media
+          ports:
+            - name: http
+              containerPort: 5000
+      imagePullSecrets:
+        - name: acr-secret-key

@@ -1,0 +1,186 @@
+.no-friend-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f7fb;
+  border-radius: 15px;
+  padding: 20px;
+
+  .no-friend-content {
+    max-width: 600px;
+    text-align: center;
+    padding: 30px;
+
+    .welcome-section {
+      margin-bottom: 30px;
+
+      h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #0e1621;
+        margin-bottom: 8px;
+      }
+
+      .welcome-message {
+        font-size: 18px;
+        color: #4c5b68;
+      }
+    }
+
+    .action-section {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+
+      .action-card {
+        background-color: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        width: 200px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-icon {
+          font-size: 32px;
+          color: #3f93ff;
+          margin-bottom: 15px;
+        }
+
+        h3 {
+          font-size: 18px;
+          font-weight: 600;
+          margin-bottom: 8px;
+          color: #0e1621;
+        }
+
+        p {
+          font-size: 14px;
+          color: #4c5b68;
+          margin-bottom: 20px;
+        }
+
+        .action-button {
+          background-color: #f0f2f5;
+          border: none;
+          border-radius: 8px;
+          padding: 10px 16px;
+          font-size: 14px;
+          font-weight: 600;
+          color: #4c5b68;
+          cursor: pointer;
+          transition: all 0.2s;
+
+          &:hover {
+            background-color: #e4e6eb;
+          }
+
+          &.primary {
+            background-color: #3f93ff;
+            color: white;
+
+            &:hover {
+              background-color: #2d7cdb;
+            }
+          }
+        }
+      }
+    }
+
+    .info-box {
+      background-color: rgba(63, 147, 255, 0.1);
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #3f93ff;
+
+      p {
+        color: #3f93ff;
+        font-size: 14px;
+        margin: 0;
+      }
+    }
+  }
+
+  .search-icon {
+    font-size: 48px;
+    color: #bcc0c4;
+    margin-bottom: 15px;
+  }
+
+  h3 {
+    font-size: 24px;
+    color: #0e1621;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 16px;
+    color: #4c5b68;
+    margin-bottom: 8px;
+  }
+
+  .suggestion {
+    font-size: 14px;
+    color: #8a9aa8;
+  }
+}
+
+// Dark theme support
+.theme {
+  .no-friend-container {
+    background-color: #1a2733;
+
+    .welcome-section {
+      h2 {
+        color: #e4e6eb;
+      }
+
+      .welcome-message {
+        color: #b0b3b8;
+      }
+    }
+
+    .action-card {
+      background-color: #2b3a49;
+
+      h3 {
+        color: #e4e6eb;
+      }
+
+      p {
+        color: #b0b3b8;
+      }
+
+      .action-button {
+        background-color: #3a4a5a;
+        color: #e4e6eb;
+
+        &:hover {
+          background-color: #465a6c;
+        }
+      }
+    }
+
+    h3 {
+      color: #e4e6eb;
+    }
+
+    p {
+      color: #b0b3b8;
+    }
+
+    .suggestion {
+      color: #9fa3a9;
+    }
+  }
+}

@@ -1,0 +1,107 @@
+/* Profile Edit Modal Styles */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop .modal-content {
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  min-width: 320px;
+  position: relative;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modal-backdrop .modal-content button.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Avatar hover effect */
+.image[style*='cursor: pointer'] img {
+  transition: box-shadow 0.2s;
+}
+.image[style*='cursor: pointer']:hover img {
+  box-shadow: 0 0 0 3px #017aff;
+}
+
+/* Update User Form Styles */
+.update-user-form {
+  max-width: 400px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  padding: 32px 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  h2 {
+    text-align: center;
+    margin-bottom: 16px;
+    color: #017aff;
+    font-size: 1.5rem;
+  }
+
+  label {
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: #333;
+  }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='password'],
+  input[type='file'] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    background: #f9f9f9;
+    transition: border 0.2s;
+    &:focus {
+      border: 1.5px solid #017aff;
+      outline: none;
+    }
+  }
+
+  button[type='submit'] {
+    background: #017aff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+    &:hover {
+      background: #005bb5;
+    }
+  }
+
+  .update-message {
+    margin-bottom: 10px;
+    color: #e53935;
+    text-align: center;
+    font-size: 1rem;
+  }
+}

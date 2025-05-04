@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: socket-chat-app
+  namespace: jenkins-agent
+spec:
+  selector:
+    matchLabels:
+      app: socket-chat-app
+      track: stable
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: socket-chat-app
+        track: stable
+    spec:
+      containers:
+        - name: socket-chat-app
+          image: IMAGE_PLACEHOLDER
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: "100m"
+          ports:
+            - name: http
+              containerPort: 8000
+      imagePullSecrets:
+        - name: acr-secret-key
