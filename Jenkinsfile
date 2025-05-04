@@ -155,6 +155,7 @@ pipeline {
                             kubectl get nodes
                             kubectl get pods -n jenkins-agent
                             kubectl get services -n jenkins-agent
+                            echo "congratulations you was deploy success"
                         '''
 
        }
