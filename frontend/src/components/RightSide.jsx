@@ -1,8 +1,7 @@
-{
-}
 import React from 'react';
 import { FaVideo, FaRocketchat } from 'react-icons/fa';
 import { HiDotsHorizontal } from 'react-icons/hi';
+import { IoArrowBack } from 'react-icons/io5';
 import Message from './Message';
 import MessageSend from './MessageSend';
 import FriendInfo from './FriendInfo';
@@ -22,6 +21,7 @@ const RightSide = props => {
     currentGroup,
     socketTypingMessage,
     sendMessageToGroup,
+    onBackClick,
   } = props;
   console.log('current friends:' + currentGroup);
 
@@ -33,6 +33,9 @@ const RightSide = props => {
           <div className="col-8">
             <div className="message-send-show">
               <div className="header">
+                <button className="back-button" onClick={onBackClick}>
+                  <IoArrowBack />
+                </button>
                 <div className="image-name">
                   <div className="image">
                     {currentFriend.username?.length > 0 ? (

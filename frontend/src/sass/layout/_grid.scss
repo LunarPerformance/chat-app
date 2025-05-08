@@ -1,9 +1,20 @@
+@use '../utils/responsive' as *;
+
 .row {
   display: flex;
   width: 100%;
+  
+  @include responsive('medium') {
+    flex-direction: column;
+  }
 }
+
 @for $i from 1 through 12 {
   .col-#{$i} {
     width: calc(100% / 12) * $i;
+    
+    @include responsive('medium') {
+      width: 100%;
+    }
   }
 }

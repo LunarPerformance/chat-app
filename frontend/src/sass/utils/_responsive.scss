@@ -1,0 +1,49 @@
+// Responsive breakpoints
+$breakpoints: (
+  'small': 480px,
+  'medium': 768px,
+  'large': 992px,
+  'xlarge': 1200px
+);
+
+// Media query mixins
+@mixin responsive($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (max-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: #{$breakpoint}. Available breakpoints are: #{map-keys($breakpoints)}";
+  }
+}
+
+// Commonly used responsive styles
+@mixin flex-column-mobile {
+  @include responsive('medium') {
+    flex-direction: column;
+  }
+}
+
+@mixin full-width-mobile {
+  @include responsive('medium') {
+    width: 100%;
+  }
+}
+
+@mixin hide-on-mobile {
+  @include responsive('medium') {
+    display: none;
+  }
+}
+
+@mixin show-on-mobile {
+  display: none;
+  @include responsive('medium') {
+    display: block;
+  }
+}
+
+// Font size scaling based on viewport width
+@mixin responsive-font-size($min-size, $max-size, $min-width: 320px, $max-width: 1200px) {
+  font-size: calc(#{$min-size}px + (#{$max-size} - #{$min-size}) * ((100vw - #{$min-width}px) / (#{$max-width} - #{$min-width})));
+}

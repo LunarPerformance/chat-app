@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { HiDotsHorizontal } from 'react-icons/hi';
 import { FaEdit } from 'react-icons/fa';
 import { FaSistrix } from 'react-icons/fa6';
+import { IoArrowBack } from 'react-icons/io5';
 import { ActiveFriend } from './ActiveFriend';
 import Friends from './Friends';
 import Nofriend from './Nofriend';
@@ -50,6 +51,8 @@ const Messenger = () => {
   const [socketMessage, setSocketMessage] = useState('');
   const [socketTypingMessage, setSocketTypingMessage] = useState('');
   const [showProfileEdit, setShowProfileEdit] = useState(false);
+  const [showBackButton, setShowBackButton] = useState(false);
+  const [viewMode, setViewMode] = useState('conversations'); // conversations, chat
   const dispatch = useDispatch();
   const scrollRef = useRef();
   const socket = useRef();
@@ -65,6 +68,12 @@ const Messenger = () => {
     setSelectFriends(true);
     setClick(false);
     setSearch(' ');
+
+    // On mobile, switch to chat view
+    if (window.innerWidth <= 768) {
+      setViewMode('chat');
+      setShowBackButton(true);
+    }
   };
 
   const handleGroupClick = groupInfo => {
@@ -73,6 +82,17 @@ const Messenger = () => {
     setCurrentGroup(groupInfo);
     setCurrentFriend({ username: '' });
     setSelectFriends(true);
+
+    // On mobile, switch to chat view
+    if (window.innerWidth <= 768) {
+      setViewMode('chat');
+      setShowBackButton(true);
+    }
+  };
+
+  const handleBackClick = () => {
+    setViewMode('conversations');
+    setShowBackButton(false);
   };
 
   useEffect(() => {
@@ -431,74 +451,132 @@ const Messenger = () => {
         }}
       />
       <div className="row">
-        <div className="col-3">
-          <div className="left-side">
-            <div className="top">
-              <div className="image-name">
-                <div
-                  className="image"
-                  onClick={() => setShowProfileEdit(true)}
-                  style={{ cursor: 'pointer' }}
-                >
-                  <img src={`${import.meta.env.VITE_IMAGE_PATH}/${myInfo.image}`} alt="Profile" />
+        {/* Only show left-side on desktop or when viewMode is 'conversations' */}
+        {(window.innerWidth > 768 || viewMode === 'conversations') && (
+          <div className="col-3">
+            <div className="left-side">
+              <div className="top">
+                <div className="image-name">
+                  <div
+                    className="image"
+                    onClick={() => setShowProfileEdit(true)}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <img src={`${import.meta.env.VITE_IMAGE_PATH}/${myInfo.image}`} alt="Profile" />
+                  </div>
                 </div>
-              </div>
-              <div className="name">{myInfo.userName}</div>
-              <div className="icons">
-                <div onClick={() => setHide(!hide)} className="icon">
-                  <HiDotsHorizontal />
-                </div>
-                <div className="icon" onClick={toggleDialog}>
-                  <FaEdit />
-                </div>
-                {dialogVisible && (
-                  <Groups
-                    myInfo={myInfo}
-                    dialogVisible={dialogVisible}
-                    setDialogVisible={setDialogVisible}
-                    friends={friends}
-                  />
-                )}
-                <div className={hide ? 'theme_logout' : 'theme_logout show'}>
-                  <div className="on">
-                    <label htmlFor="dark">ON</label>
-                    <input
-                      type="radio"
-                      onChange={e => dispatch(themeSet(e.target.value))}
-                      value="dark"
-                      name="theme"
-                      id="dark"
+                <div className="name">{myInfo.userName}</div>
+                <div className="icons">
+                  <div onClick={() => setHide(!hide)} className="icon">
+                    <HiDotsHorizontal />
+                  </div>
+                  <div className="icon" onClick={toggleDialog}>
+                    <FaEdit />
+                  </div>
+                  {dialogVisible && (
+                    <Groups
+                      myInfo={myInfo}
+                      dialogVisible={dialogVisible}
+                      setDialogVisible={setDialogVisible}
+                      friends={friends}
                     />
-                  </div>
-                  <div className="of">
-                    <label htmlFor="white">OFF</label>
-                    <input
-                      type="radio"
-                      onChange={e => dispatch(themeSet(e.target.value))}
-                      value="white"
-                      name="theme"
-                      id="white"
-                    />
-                  </div>
-                  <div className="logout" onClick={logOut}>
-                    logout
+                  )}
+                  <div className={hide ? 'theme_logout' : 'theme_logout show'}>
+                    <div className="on">
+                      <label htmlFor="dark">ON</label>
+                      <input
+                        type="radio"
+                        onChange={e => dispatch(themeSet(e.target.value))}
+                        value="dark"
+                        name="theme"
+                        id="dark"
+                      />
+                    </div>
+                    <div className="of">
+                      <label htmlFor="white">OFF</label>
+                      <input
+                        type="radio"
+                        onChange={e => dispatch(themeSet(e.target.value))}
+                        value="white"
+                        name="theme"
+                        id="white"
+                      />
+                    </div>
+                    <div className="logout" onClick={logOut}>
+                      logout
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div onClick={() => setClick(!click)} className="friend-search">
-              <div onChange={searchForm} value={search} className="search">
-                <input type="text" placeholder="Search" className="form-control" />
+              <div onClick={() => setClick(!click)} className="friend-search">
+                <div onChange={searchForm} value={search} className="search">
+                  <button>
+                    <FaSistrix />
+                  </button>
+                  <input type="text" placeholder="Search" className="form-control" />
+                </div>
               </div>
-            </div>
 
-            {click ? (
-              <div className="friends">
-                {search.trim().length > 0 ? (
-                  friends && friends.length > 0 ? (
+              {click ? (
+                <div className="friends">
+                  {search.trim().length > 0 ? (
+                    friends && friends.length > 0 ? (
+                      friends
+                        .filter(f => f.fndInfo.username.toLowerCase().includes(search))
+                        .map(fd => (
+                          <div
+                            key={fd.fndInfo._id}
+                            className={
+                              currentFriend._id === fd.fndInfo._id
+                                ? 'hover-friend active'
+                                : 'hover-friend'
+                            }
+                            onClick={() => {
+                              handleFriendClick(fd.fndInfo);
+                            }}
+                          >
+                            <Friends activeUser={activeUser} myId={myInfo} friend={fd} />
+                          </div>
+                        ))
+                    ) : (
+                      <div className="no-friends-message">No friends found</div>
+                    )
+                  ) : (
+                    <div className="no-friends-message">Type to search…</div>
+                  )}
+                </div>
+              ) : (
+                <div className="friends">
+                  {groups && groups.length > 0
+                    ? groups
+                        .filter(gr => gr.grdInfo.members.some(m => m.userId === myInfo.id))
+                        .map(gr => (
+                          <div
+                            key={gr.grdInfo._id || gr._id}
+                            className={
+                              currentGroup._id === gr.grdInfo._id
+                                ? 'hover-friend active'
+                                : 'hover-friend'
+                            }
+                            onClick={() => handleGroupClick(gr.grdInfo)}
+                          >
+                            <GroupUser
+                              currentGroup={currentGroup}
+                              friends={friends}
+                              myId={myInfo}
+                              grdInfo={gr.grdInfo}
+                              msgInfo={gr.msgInfo}
+                              message={message}
+                              groups={gr}
+                            />
+                          </div>
+                        ))
+                    : ''}
+
+                  {friends && friends.length > 0 ? (
                     friends
-                      .filter(f => f.fndInfo.username.toLowerCase().includes(search))
+                      .filter(f => f.msgInfo !== null)
                       .map(fd => (
                         <div
                           key={fd.fndInfo._id}
@@ -507,92 +585,43 @@ const Messenger = () => {
                               ? 'hover-friend active'
                               : 'hover-friend'
                           }
-                          onClick={() => {
-                            handleFriendClick(fd.fndInfo);
-                          }}
+                          onClick={() => handleFriendClick(fd.fndInfo)}
                         >
                           <Friends activeUser={activeUser} myId={myInfo} friend={fd} />
                         </div>
                       ))
                   ) : (
-                    <div className="no-friends-message">No friends found</div>
-                  )
-                ) : (
-                  <div className="no-friends-message">Type to search…</div>
-                )}
-              </div>
-            ) : (
-              <div className="friends">
-                {groups && groups.length > 0
-                  ? groups
-                      .filter(gr => gr.grdInfo.members.some(m => m.userId === myInfo.id))
-                      .map(gr => (
-                        <div
-                          key={gr.grdInfo._id || gr._id}
-                          className={
-                            currentGroup._id === gr.grdInfo._id
-                              ? 'hover-friend active'
-                              : 'hover-friend'
-                          }
-                          onClick={() => handleGroupClick(gr.grdInfo)}
-                        >
-                          <GroupUser
-                            currentGroup={currentGroup}
-                            friends={friends}
-                            myId={myInfo}
-                            grdInfo={gr.grdInfo}
-                            msgInfo={gr.msgInfo}
-                            message={message}
-                            groups={gr}
-                          />
-                        </div>
-                      ))
-                  : ''}
-
-                {friends && friends.length > 0 ? (
-                  friends
-                    .filter(f => f.msgInfo !== null)
-                    .map(fd => (
-                      <div
-                        key={fd.fndInfo._id}
-                        className={
-                          currentFriend._id === fd.fndInfo._id
-                            ? 'hover-friend active'
-                            : 'hover-friend'
-                        }
-                        onClick={() => handleFriendClick(fd.fndInfo)}
-                      >
-                        <Friends activeUser={activeUser} myId={myInfo} friend={fd} />
-                      </div>
-                    ))
-                ) : (
-                  <div className="no-friends-message"></div>
-                )}
-              </div>
-            )}
+                    <div className="no-friends-message"></div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-
-        {(isDirectChat || isGroupChat) && selectFriends ? (
-          <RightSide
-            socketTypingMessage={socketTypingMessage}
-            imageSend={isDirectChat ? imageSend : imageSendGroup}
-            sendEmojis={sendEmojis}
-            scrollRef={scrollRef}
-            friends={friends}
-            message={message}
-            currentGroup={currentGroup}
-            sendMessage={isDirectChat ? sendMessage : sendMessageToGroup}
-            sendMessageToGroup={sendMessageToGroup}
-            newMessage={newMessage}
-            inputHandle={handleSubmit}
-            currentFriend={currentFriend}
-            activeUser={activeUser}
-            myInfo={myInfo}
-          />
-        ) : (
-          <Nofriend myInfo={myInfo} />
         )}
+
+        {/* Only show right-side on desktop or when viewMode is 'chat' */}
+        {(window.innerWidth > 768 || viewMode === 'chat') &&
+          ((isDirectChat || isGroupChat) && selectFriends ? (
+            <RightSide
+              socketTypingMessage={socketTypingMessage}
+              imageSend={isDirectChat ? imageSend : imageSendGroup}
+              sendEmojis={sendEmojis}
+              scrollRef={scrollRef}
+              friends={friends}
+              message={message}
+              currentGroup={currentGroup}
+              sendMessage={isDirectChat ? sendMessage : sendMessageToGroup}
+              sendMessageToGroup={sendMessageToGroup}
+              newMessage={newMessage}
+              inputHandle={handleSubmit}
+              currentFriend={currentFriend}
+              activeUser={activeUser}
+              myInfo={myInfo}
+              onBackClick={handleBackClick}
+            />
+          ) : (
+            <Nofriend myInfo={myInfo} />
+          ))}
       </div>
 
       {showProfileEdit && (

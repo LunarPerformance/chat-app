@@ -1,6 +1,7 @@
 @use './sass/base/reset';
 @use './sass/components/register';
 @use './sass/utils/utils';
+@use './sass/utils/responsive'; // Import responsive utilities
 @use './sass/components/_messenger';
 @use './sass/layout/_grid';
 @use './sass/components/_activeFriend';
