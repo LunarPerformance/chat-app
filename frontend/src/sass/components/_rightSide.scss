@@ -30,11 +30,16 @@
         padding: 15px;
         background-color: var(--bg-color);
         border-left: 1px solid var(--border-color);
+        @include responsive('small') {
+          padding: 15px;
+          background-color: var(--bg-color);
+          border-left: 1px solid var(--border-color);
+          padding: 0px;
+        }
 
         @include responsive('medium') {
           border-left: none;
           border-top: 1px solid var(--border-color);
-          padding: 10px;
           max-height: 30vh; // Reduced from 40vh to allow more space for messages
           overflow-y: auto;
         }
@@ -72,8 +77,8 @@
               width: 36px;
               height: 36px;
               border-radius: 50%;
-              background-color: #F0F2F5;
-              color: #65676B;
+              background-color: #f0f2f5;
+              color: #65676b;
               font-size: 18px;
               border: none;
               margin-right: 8px;
@@ -81,7 +86,7 @@
               transition: all 0.2s;
 
               &:hover {
-                background-color: #E4E6E9;
+                background-color: #e4e6e9;
               }
 
               &:active {
@@ -126,12 +131,6 @@
                 h3 {
                   padding-left: 10px;
                   color: var(--text-color);
-                }
-
-                @include responsive('medium') {
-                  h3 {
-                    font-size: 16px;
-                  }
                 }
               }
             }

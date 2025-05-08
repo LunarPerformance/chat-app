@@ -18,21 +18,20 @@
       @include responsive('medium') {
         width: 100%;
         height: auto;
-        max-height: 100vh;
+        max-height: 50vh;
       }
 
       .left-side {
-        padding: 0;
-        border-right: 1px solid #EEEEEE;
+        padding: 5px 0px;
+        border-right: 1px solid var(--border-color);
         display: flex;
         flex-direction: column;
         height: 100%;
         justify-content: start;
-        background-color: #F5F5F5;
 
-        @include responsive('medium') {
+        @include responsive('small') {
           border-right: none;
-          border-bottom: none;
+          border-right: 1px solid var(--border-color);
           height: auto;
           max-height: 100vh;
           overflow-y: auto;
@@ -43,14 +42,11 @@
           flex-direction: row;
           align-items: center;
           justify-content: space-between;
-          padding: 15px 16px;
-          border-bottom: 1px solid #EEEEEE;
-          background-color: #FFFFFF;
+          margin: 12px 8px;
 
           .image-name {
             display: flex;
             cursor: pointer;
-            align-items: center;
 
             .image {
               width: 40px;
@@ -66,10 +62,15 @@
             }
 
             .name {
-              color: #212121;
-              font-size: 16px;
-              font-weight: 600;
-              padding-left: 8px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+
+              h3 {
+                padding-left: 10px;
+                font-weight: 600;
+                color: var(--text-color);
+              }
             }
           }
 
@@ -126,8 +127,7 @@
         }
 
         .friend-search {
-          padding: 10px 16px;
-          background-color: #FFFFFF;
+          padding: 0px 8px;
 
           .back-home {
             display: flex;
@@ -141,9 +141,9 @@
               justify-content: center;
               padding: 8px;
               border-radius: 50%;
-              color: #65676B;
+              color: #65676b;
               font-size: 18px;
-              background-color: #F0F2F5;
+              background-color: #f0f2f5;
               border: none;
               width: 36px;
               height: 36px;
@@ -152,7 +152,7 @@
               transition: all 0.2s;
 
               &:hover {
-                background-color: #E4E6E9;
+                background-color: #e4e6e9;
               }
 
               &:active {
@@ -169,47 +169,39 @@
 
           .search {
             display: flex;
-            align-items: center;
+            direction: end;
             width: 100%;
-            height: 36px;
-            background-color: #F0F2F5;
+            height: 40px;
+            background-color: var(--search-bg);
             border-radius: 50px;
-            margin: 8px 0px;
-            padding: 0 12px;
+            margin: 20px 0px;
 
             @include responsive('small') {
               height: 36px;
-              margin: 8px 0px;
+              margin: 10px 0px;
             }
 
             button {
-              padding: 0;
-              margin-right: 8px;
+              padding: 12px;
+              border-bottom-left-radius: 50px;
+              border-top-left-radius: 50px;
               border: none;
-              color: #65676B;
-              font-size: 18px;
+              color: var(--text-color);
+              font-size: 20px;
               background-color: transparent;
-              display: flex;
-              align-items: center;
-              justify-content: center;
             }
 
             .form-control {
               width: 100%;
-              height: 36px;
-              padding: 0;
-              background-color: transparent;
+              padding-left: 0px;
+              border-bottom-right-radius: 50px;
+              border-top-right-radius: 50pc;
+              background-color: #fff0;
               border: none;
-              color: #212121;
-              font-size: 14px;
-
-              &:focus {
-                outline: none;
-              }
+              color: var(--text-color);
 
               &::placeholder {
-                color: #65676B;
-                font-weight: 400;
+                color: var(--text-color);
               }
             }
           }

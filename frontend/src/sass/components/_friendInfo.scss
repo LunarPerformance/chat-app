@@ -25,8 +25,8 @@
       overflow: hidden;
 
       @include responsive('small') {
-        height: 60px;
-        width: 60px;
+        height: 0px;
+        width: 0px;
       }
 
       img {
