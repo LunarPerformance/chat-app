@@ -53,12 +53,10 @@ class DatabaseManager {
   }
 
   getModel(name, schema) {
-    // If model already exists, return it
     if (this.models[name]) {
       return this.models[name];
     }
     
-    // Otherwise create a new model
     const model = mongoose.model(name, schema);
     this.models[name] = model;
     return model;

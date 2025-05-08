@@ -2,7 +2,6 @@ const mongoose = require('mongoose');
 const path = require('path');
 const dotenv = require('dotenv');
 
-// Load environment variables from the right path
 dotenv.config({
   path: path.resolve(__dirname, '../../../backend/config/.env'),
 });
