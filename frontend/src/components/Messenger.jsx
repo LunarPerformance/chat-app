@@ -6,7 +6,6 @@ import { IoArrowBack } from 'react-icons/io5';
 import { ActiveFriend } from './ActiveFriend';
 import Friends from './Friends';
 import Nofriend from './Nofriend';
-import { MdOutlineGroupAdd } from 'react-icons/md';
 
 import RightSide from './RightSide';
 import { useDispatch, useSelector } from 'react-redux';
@@ -68,33 +67,39 @@ const Messenger = () => {
   } = useSelector(state => state.messenger);
   const { myInfo } = useSelector(state => state.auth);
 
-  const handleFriendClick = friendInfo => {
-    dispatch(resetMessage());
-    setCurrentFriend(friendInfo);
-    setSelectFriends(true);
-    setCurrentGroup(' ');
-    setSelectFriends(true);
-    setClick(false);
-    setSearch(' ');
-
-    // On mobile, switch to chat view
-    if (window.innerWidth <= 768) {
-      setViewMode('chat');
-      setShowBackButton(true);
+  const handleFriendClick = async friendInfo => {
+    var friendChatCurrentId = localStorage.getItem('peer-object');
+    if (friendChatCurrentId !== friendInfo._id || selectFriends === false) {
+      setCurrentFriend(friendInfo);
+      localStorage.setItem('peer-object', friendInfo._id);
+      setCurrentGroup(' ');
+      setSelectFriends(true);
+      setClick(false);
+      setSearch(' ');
+      // On mobile, switch to chat view
+      if (window.innerWidth <= 768) {
+        setViewMode('chat');
+        setShowBackButton(true);
+      }
     }
   };
 
   const handleGroupClick = groupInfo => {
-    dispatch(resetMessage());
-    setSelectFriends(true);
-    setCurrentGroup(groupInfo);
-    setCurrentFriend({ username: '' });
-    setSelectFriends(true);
+    var groupChatCurrentId = localStorage.getItem('group-peer-object');
+    if (groupChatCurrentId !== groupInfo._id || selectFriends === false) {
+      dispatch(resetMessage());
+      localStorage.setItem('group-peer-object', groupInfo._id);
 
-    // On mobile, switch to chat view
-    if (window.innerWidth <= 768) {
-      setViewMode('chat');
-      setShowBackButton(true);
+      setSelectFriends(true);
+      setCurrentGroup(groupInfo);
+      setCurrentFriend({ username: '' });
+      setSelectFriends(true);
+
+      // On mobile, switch to chat view
+      if (window.innerWidth <= 768) {
+        setViewMode('chat');
+        setShowBackButton(true);
+      }
     }
   };
 
@@ -105,6 +110,7 @@ const Messenger = () => {
 
   useEffect(() => {
     socket.current = io(import.meta.env.VITE_URL_SOCKET);
+
     socket.current.on('getMessage', data => {
       setSocketMessage(data);
     });
@@ -408,10 +414,32 @@ const Messenger = () => {
 
   useEffect(() => {
     if (friends && friends.length > 0) {
-      setCurrentFriend(friends[0].fndInfo);
+      var friendChatCurrentId = localStorage.getItem('peer-object');
+      if (friendChatCurrentId === null || friendChatCurrentId === undefined) {
+        // setCurrentFriend(friends[0].fndInfo);
+        return;
+      } else {
+        var user = friends.filter(u => u.fndInfo._id === friendChatCurrentId)[0];
+        if (user != null || user != undefined) {
+          setCurrentFriend(user.fndInfo);
+        }
+      }
     }
   }, [friends]);
-
+  useEffect(() => {
+    if (groups && groups.length > 0) {
+      var groupChatCurrentId = localStorage.getItem('peer-object');
+      if (groupChatCurrentId === null || groupChatCurrentId === undefined) {
+        // setCurrentFriend(friends[0].fndInfo);
+        return;
+      } else {
+        var group = groups.filter(u => u.grdInfo._id === groupChatCurrentId)[0];
+        if (group != null || group != undefined) {
+          setCurrentGroup(group.grdInfo);
+        }
+      }
+    }
+  }, [groups]);
   useEffect(() => {
     if (
       socketMessage &&
@@ -488,7 +516,7 @@ const Messenger = () => {
                     <HiDotsHorizontal />
                   </div>
                   <div className="icon" onClick={toggleDialog}>
-                    <MdOutlineGroupAdd />
+                    <FaEdit />
                   </div>
                   {dialogVisible && (
                     <Groups

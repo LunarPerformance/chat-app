@@ -7,6 +7,12 @@ const rootReducer = combineReducers({ auth: authReducer, messenger: messengerRed
 
 const middleware = [thunkMiddleware];
 
-const store = createStore(rootReducer, compose(applyMiddleware(...middleware)));
+const store = createStore(
+  rootReducer,
+  compose(
+    applyMiddleware(...middleware),
+    window.__REDUX_DEVTOOLS_EXTENSION__ ? window.__REDUX_DEVTOOLS_EXTENSION__() : f => f
+  )
+);
 
 export default store;

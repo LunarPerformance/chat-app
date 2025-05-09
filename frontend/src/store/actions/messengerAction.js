@@ -143,6 +143,8 @@ export const logOutAccount = data => async dispatch => {
     console.log(response.data);
     if (response.data.success === true) {
       localStorage.removeItem('authToken');
+      localStorage.removeItem('peer-object');
+      localStorage.removeItem('group-peer-object');
       dispatch({
         type: 'LOGOUT_SUCCESS',
       });

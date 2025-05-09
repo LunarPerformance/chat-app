@@ -127,6 +127,30 @@ export const messengerReducer = (state = messengerState, action) => {
     };
   }
 
+  if (type === 'GROUP_MESSAGE_SEEN') {
+    // Update message seen status in the group
+    const { viewerId, messageIds, groupId } = payload;
+
+    // Update seen status for messages
+    return {
+      ...state,
+      message: state.message.map(msg => {
+        if (msg.groupId === groupId && messageIds.includes(msg._id)) {
+          // Create or update seenBy array
+          const seenBy = msg.seenBy || [];
+          // Only add viewerId if not already in the array
+          if (!seenBy.includes(viewerId)) {
+            return {
+              ...msg,
+              seenBy: [...seenBy, viewerId],
+            };
+          }
+        }
+        return msg;
+      }),
+    };
+  }
+
   if (type === UPDATE_FRIEND_MESSAGE_GROUP) {
     // Check if groups array exists and is not empty
     if (!state.groups || !state.groups.length || !payload.msgInfo) {

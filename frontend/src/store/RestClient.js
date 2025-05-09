@@ -40,6 +40,8 @@ instance.interceptors.response.use(
 
         // Clear auth data from localStorage
         localStorage.removeItem('authToken');
+        localStorage.removeItem('peer-object');
+        localStorage.removeItem('group-peer-object');
 
         // Dispatch the TOKEN_EXP action if store is available
         if (storeRef) {
