@@ -118,7 +118,7 @@ const ChatStatistics = () => {
       )}
       
       <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid item xs={12} sm={6} md={4}>
           <StatCard 
             title="Total Users" 
             value={statistics.totalUsers} 
@@ -126,7 +126,7 @@ const ChatStatistics = () => {
             color="#3f51b5"
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid item xs={12} sm={6} md={4}>
           <StatCard 
             title="Total Groups" 
             value={statistics.totalGroups} 
@@ -134,7 +134,7 @@ const ChatStatistics = () => {
             color="#f44336"
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid item xs={12} sm={6} md={4}>
           <StatCard 
             title="Total Messages" 
             value={statistics.totalMessages} 
@@ -142,87 +142,17 @@ const ChatStatistics = () => {
             color="#4caf50"
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        {/* <Grid item xs={12} sm={6} md={3}>
           <StatCard 
             title="Active Users" 
             value={statistics.activeUsers} 
             icon={<TrendingUpIcon sx={{ fontSize: 40 }} />} 
             color="#ff9800"
           />
-        </Grid>
+        </Grid> */}
       </Grid>
 
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 2 }}>
-            <Typography variant="h6" gutterBottom>
-              Most Active Users
-            </Typography>
-            <List>
-              {statistics.topUsers && statistics.topUsers.map((user, index) => (
-                <React.Fragment key={user._id || index}>
-                  <ListItem alignItems="flex-start">
-                    <ListItemAvatar>
-                      <Avatar 
-                        alt={user.userName} 
-                        src={user.image ? `${import.meta.env.VITE_IMAGE_PATH || ''}/${user.image}` : ''} 
-                      />
-                    </ListItemAvatar>
-                    <ListItemText
-                      primary={user.userName}
-                      secondary={
-                        <Typography
-                          sx={{ display: 'inline' }}
-                          component="span"
-                          variant="body2"
-                          color="text.primary"
-                        >
-                          {user.messageCount} messages
-                        </Typography>
-                      }
-                    />
-                  </ListItem>
-                  {index < statistics.topUsers.length - 1 && <Divider variant="inset" component="li" />}
-                </React.Fragment>
-              ))}
-            </List>
-          </Paper>
-        </Grid>
-        <Grid item xs={12} md={6}>
-          <Paper sx={{ p: 2 }}>
-            <Typography variant="h6" gutterBottom>
-              Most Active Groups
-            </Typography>
-            <List>
-              {statistics.topGroups && statistics.topGroups.map((group, index) => (
-                <React.Fragment key={group._id || index}>
-                  <ListItem alignItems="flex-start">
-                    <ListItemAvatar>
-                      <Avatar>
-                        <GroupIcon />
-                      </Avatar>
-                    </ListItemAvatar>
-                    <ListItemText
-                      primary={group.groupName}
-                      secondary={
-                        <Typography
-                          sx={{ display: 'inline' }}
-                          component="span"
-                          variant="body2"
-                          color="text.primary"
-                        >
-                          {group.messageCount} messages
-                        </Typography>
-                      }
-                    />
-                  </ListItem>
-                  {index < statistics.topGroups.length - 1 && <Divider variant="inset" component="li" />}
-                </React.Fragment>
-              ))}
-            </List>
-          </Paper>
-        </Grid>
-      </Grid>
+
     </Box>
   );
 };

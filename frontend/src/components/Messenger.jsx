@@ -6,6 +6,7 @@ import { IoArrowBack } from 'react-icons/io5';
 import { ActiveFriend } from './ActiveFriend';
 import Friends from './Friends';
 import Nofriend from './Nofriend';
+import { MdOutlineGroupAdd } from 'react-icons/md';
 
 import RightSide from './RightSide';
 import { useDispatch, useSelector } from 'react-redux';
@@ -487,7 +488,7 @@ const Messenger = () => {
                     <HiDotsHorizontal />
                   </div>
                   <div className="icon" onClick={toggleDialog}>
-                    <FaEdit />
+                    <MdOutlineGroupAdd />
                   </div>
                   {dialogVisible && (
                     <Groups

@@ -389,7 +389,7 @@ const UserManagement = () => {
                     <Box sx={{ display: 'flex', alignItems: 'center' }}>
                       <Avatar
                         alt={user.username}
-                        src={user.image ? `${import.meta.env.VITE_IMAGE_PATH || ''}/${user.image}` : ''}
+                        src={`${import.meta.env.VITE_IMAGE_PATH}/${user.image}`}
                         sx={{ mr: 2 }}
                       />
                       {user.username}
