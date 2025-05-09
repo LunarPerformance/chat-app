@@ -71,6 +71,8 @@ const Messenger = () => {
     var friendChatCurrentId = localStorage.getItem('peer-object');
     if (friendChatCurrentId !== friendInfo._id || selectFriends === false) {
       setCurrentFriend(friendInfo);
+      // dispatch(resetMessage());
+
       localStorage.setItem('peer-object', friendInfo._id);
       setCurrentGroup(' ');
       setSelectFriends(true);
@@ -86,7 +88,7 @@ const Messenger = () => {
 
   const handleGroupClick = groupInfo => {
     var groupChatCurrentId = localStorage.getItem('group-peer-object');
-    if (groupChatCurrentId !== groupInfo._id || selectFriends === false) {
+    if (groupChatCurrentId !== groupInfo._id) {
       dispatch(resetMessage());
       localStorage.setItem('group-peer-object', groupInfo._id);
       setSelectFriends(true);
