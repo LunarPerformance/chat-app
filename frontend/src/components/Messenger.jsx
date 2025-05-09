@@ -56,8 +56,15 @@ const Messenger = () => {
   const dispatch = useDispatch();
   const scrollRef = useRef();
   const socket = useRef();
-  const { friends, groups, message, messageSendSuccess, messageGetSuccess, themeMood } =
-    useSelector(state => state.messenger);
+  const {
+    friends,
+    groups,
+    message,
+    messageSendSuccess,
+    messageGetSuccess,
+    themeMood,
+    new_user_add,
+  } = useSelector(state => state.messenger);
   const { myInfo } = useSelector(state => state.auth);
 
   const handleFriendClick = friendInfo => {
@@ -129,6 +136,14 @@ const Messenger = () => {
       dispatch({
         type: 'SEEN_ALL',
         payload: data,
+      });
+    });
+    socket.current.on('new_user_add', data => {
+      dispatch({
+        type: 'NEW_USER_ADD',
+        payload: {
+          new_user_add: data,
+        },
       });
     });
 
@@ -326,7 +341,8 @@ const Messenger = () => {
 
   useEffect(() => {
     dispatch(getFriends());
-  }, [dispatch]);
+    dispatch({ type: 'NEW_USER_ADD_CLEAR' });
+  }, [dispatch, new_user_add]);
 
   useEffect(() => {
     try {

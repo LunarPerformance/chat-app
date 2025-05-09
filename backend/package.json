@@ -7,7 +7,7 @@
     "format": "prettier --write .",
     "start": "node app.js",
     "client": "cd .. && cd frontend && npm run dev",
-    "dev": "concurrently \" npm run server\" \" npm run client\" ",
+    "dev": "concurrently \" npm run start\" \" npm run client\" ",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
