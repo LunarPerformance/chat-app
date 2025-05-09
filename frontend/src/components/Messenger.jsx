@@ -93,8 +93,7 @@ const Messenger = () => {
       localStorage.setItem('group-peer-object', groupInfo._id);
       setCurrentGroup(groupInfo);
       setCurrentFriend({ username: '' });
-      setShowGroup(true);
-      setSelectFriends(!selectFriends);
+      setSelectFriends(true);
       // On mobile, switch to chat view
       if (window.innerWidth <= 768) {
         setViewMode('chat');
@@ -646,7 +645,7 @@ const Messenger = () => {
 
         {/* Only show right-side on desktop or when viewMode is 'chat' */}
         {(window.innerWidth > 768 || viewMode === 'chat') &&
-          ((isDirectChat || isGroupChat) && (selectFriends || showGroup) ? (
+          ((isDirectChat || isGroupChat) && selectFriends ? (
             <RightSide
               socketTypingMessage={socketTypingMessage}
               imageSend={isDirectChat ? imageSend : imageSendGroup}
