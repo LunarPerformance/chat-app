@@ -178,20 +178,38 @@ export const getTheme = () => async dispatch => {
     payload: { theme: theme ? theme : 'white' },
   });
 };
-export async function updateUserInfo({ userId, userName, email, password, image }) {
-  const formData = new FormData();
-  const token = localStorage.getItem('authToken');
-  const config = {
-    headers: { Authorization: `Bearer ${token}` },
-  };
-  formData.append('userId', userId);
-  if (userName) formData.append('userName', userName);
-  if (email) formData.append('email', email);
-  if (password) formData.append('password', password);
-  if (image) formData.append('image', image);
+export async function updateUserInfo(formData) {
+  try {
+    const token = localStorage.getItem('authToken');
+    const config = {
+      headers: { 
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'multipart/form-data' // Important for file uploads
+      }
+    };
+    
+    // Log FormData contents for debugging (optional)
+    // for (let pair of formData.entries()) {
+    //   console.log(pair[0] + ': ' + pair[1]);
+    // }
 
-  const response = await instance.post('/api/messenger/user-edit', formData, config);
-  console.log(response.data);
+    const response = await instance.post('/api/messenger/user-edit', formData, config);
+    console.log('Update response:', response.data);
+    
+    // Handle the case where the server returns the updated user data
+    if (response.data && response.data.success) {
+      // Dispatch an action to update the state (optional)
+      // store.dispatch({ type: 'USER_UPDATED', payload: response.data.user });
+      
+      // Return the response data so the component can use it
+      return response.data;
+    }
+    
+    return response.data;
+  } catch (error) {
+    console.error('Error updating user:', error);
+    throw error; // Rethrow so the component can handle it
+  }
 }
 
 export const resetMessage = () => async dispatch => {

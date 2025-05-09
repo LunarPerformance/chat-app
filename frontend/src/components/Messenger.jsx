@@ -470,6 +470,29 @@ const Messenger = () => {
     dispatch(getTheme());
   }, [dispatch]);
 
+  // Listen for profile image updates
+  useEffect(() => {
+    const handleUserImageUpdate = (event) => {
+      // Force refresh all instances of the user's image
+      const userImages = document.querySelectorAll(`img[src*='${myInfo.image}']`);
+      userImages.forEach(img => {
+        // Add a timestamp to break the cache
+        const currentSrc = img.src;
+        const newSrc = currentSrc.includes('?') 
+          ? currentSrc.split('?')[0] + `?t=${Date.now()}` 
+          : currentSrc + `?t=${Date.now()}`;
+        img.src = newSrc;
+      });
+    };
+
+    // Listen for the custom event
+    window.addEventListener('user-image-updated', handleUserImageUpdate);
+    
+    return () => {
+      window.removeEventListener('user-image-updated', handleUserImageUpdate);
+    };
+  }, [myInfo.image]);
+
   const searchForm = e => {
     const searchValue = e.target.value.toLowerCase();
     setSearch(searchValue);
