@@ -89,7 +89,6 @@ const Messenger = () => {
     if (groupChatCurrentId !== groupInfo._id || selectFriends === false) {
       dispatch(resetMessage());
       localStorage.setItem('group-peer-object', groupInfo._id);
-
       setSelectFriends(true);
       setCurrentGroup(groupInfo);
       setCurrentFriend({ username: '' });
@@ -428,7 +427,7 @@ const Messenger = () => {
   }, [friends]);
   useEffect(() => {
     if (groups && groups.length > 0) {
-      var groupChatCurrentId = localStorage.getItem('peer-object');
+      var groupChatCurrentId = localStorage.getItem('group-peer-object');
       if (groupChatCurrentId === null || groupChatCurrentId === undefined) {
         // setCurrentFriend(friends[0].fndInfo);
         return;
