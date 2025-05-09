@@ -42,9 +42,10 @@ const Messenger = () => {
   const [currentGroup, setCurrentGroup] = useState(' ');
   const [dialogVisible, setDialogVisible] = useState(false);
   const [selectFriends, setSelectFriends] = useState(false);
+  const [showGroup, setShowGroup] = useState(false);
+
   const [search, setSearch] = useState('');
   const [click, setClick] = useState(false);
-  const [selectFriend, setSelectFriend] = useState(false);
 
   const [activeUser, setActiveUser] = useState([]);
   const [newMessage, setNewMessage] = useState('');
@@ -68,11 +69,10 @@ const Messenger = () => {
   const { myInfo } = useSelector(state => state.auth);
 
   const handleFriendClick = async friendInfo => {
+    console.log(setSelectFriends);
     var friendChatCurrentId = localStorage.getItem('peer-object');
     if (friendChatCurrentId !== friendInfo._id || selectFriends === false) {
       setCurrentFriend(friendInfo);
-      // dispatch(resetMessage());
-
       localStorage.setItem('peer-object', friendInfo._id);
       setCurrentGroup(' ');
       setSelectFriends(true);
@@ -91,11 +91,10 @@ const Messenger = () => {
     if (groupChatCurrentId !== groupInfo._id) {
       dispatch(resetMessage());
       localStorage.setItem('group-peer-object', groupInfo._id);
-      setSelectFriends(true);
       setCurrentGroup(groupInfo);
       setCurrentFriend({ username: '' });
-      setSelectFriends(true);
-
+      setShowGroup(true);
+      setSelectFriends(!selectFriends);
       // On mobile, switch to chat view
       if (window.innerWidth <= 768) {
         setViewMode('chat');
@@ -427,20 +426,20 @@ const Messenger = () => {
       }
     }
   }, [friends]);
-  useEffect(() => {
-    if (groups && groups.length > 0) {
-      var groupChatCurrentId = localStorage.getItem('group-peer-object');
-      if (groupChatCurrentId === null || groupChatCurrentId === undefined) {
-        // setCurrentFriend(friends[0].fndInfo);
-        return;
-      } else {
-        var group = groups.filter(u => u.grdInfo._id === groupChatCurrentId)[0];
-        if (group != null || group != undefined) {
-          setCurrentGroup(group.grdInfo);
-        }
-      }
-    }
-  }, [groups]);
+  // useEffect(() => {
+  //   if (groups && groups.length > 0) {
+  //     var groupChatCurrentId = localStorage.getItem('group-peer-object');
+  //     if (groupChatCurrentId === null || groupChatCurrentId === undefined) {
+  //       // setCurrentFriend(friends[0].fndInfo);
+  //       return;
+  //     } else {
+  //       var group = groups.filter(u => u.grdInfo._id === groupChatCurrentId)[0];
+  //       if (group != null || group != undefined) {
+  //         setCurrentGroup(group.grdInfo);
+  //       }
+  //     }
+  //   }
+  // }, [groups]);
   useEffect(() => {
     if (
       socketMessage &&
@@ -647,7 +646,7 @@ const Messenger = () => {
 
         {/* Only show right-side on desktop or when viewMode is 'chat' */}
         {(window.innerWidth > 768 || viewMode === 'chat') &&
-          ((isDirectChat || isGroupChat) && selectFriends ? (
+          ((isDirectChat || isGroupChat) && (selectFriends || showGroup) ? (
             <RightSide
               socketTypingMessage={socketTypingMessage}
               imageSend={isDirectChat ? imageSend : imageSendGroup}
