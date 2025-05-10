@@ -89,7 +89,7 @@ const Messenger = () => {
     // var groupChatCurrentId = localStorage.getItem('group-peer-object');
     // if (groupChatCurrentId !== groupInfo._id || selectFriends === false) {
     dispatch(resetMessage());
-    localStorage.setItem('group-peer-object', groupInfo._id);
+    // localStorage.setItem('group-peer-object', groupInfo._id);
     setCurrentGroup(groupInfo);
     setCurrentFriend({ username: '' });
     setSelectFriends(true);
