@@ -1,4 +1,5 @@
 import instance from '../RestClient';
+import store from '../index';
 import {
   FRIEND_GET_SUCCESS,
   MESSAGE_GET_SUCCESS,
@@ -182,33 +183,65 @@ export async function updateUserInfo(formData) {
   try {
     const token = localStorage.getItem('authToken');
     const config = {
-      headers: { 
+      headers: {
         Authorization: `Bearer ${token}`,
-        'Content-Type': 'multipart/form-data' // Important for file uploads
-      }
+        // Don't set content-type here - FormData will set it automatically with the boundary
+      },
     };
-    
-    // Log FormData contents for debugging (optional)
-    // for (let pair of formData.entries()) {
-    //   console.log(pair[0] + ': ' + pair[1]);
-    // }
+
+    // Log form data for debugging (optional)
+    console.log('Form data being sent:', {
+      userId: formData.get('userId'),
+      userName: formData.get('userName'),
+      email: formData.get('email'),
+      hasPassword: !!formData.get('password'),
+      hasImage: !!formData.get('image'),
+    });
 
     const response = await instance.post('/api/messenger/user-edit', formData, config);
     console.log('Update response:', response.data);
-    
-    // Handle the case where the server returns the updated user data
+
     if (response.data && response.data.success) {
-      // Dispatch an action to update the state (optional)
-      // store.dispatch({ type: 'USER_UPDATED', payload: response.data.user });
-      
-      // Return the response data so the component can use it
+      // Safely dispatch to store if it exists
+      try {
+        if (store && typeof store.dispatch === 'function') {
+          store.dispatch({
+            type: 'USER_PROFILE_UPDATE',
+            payload: {
+              user: response.data.user,
+              message: response.data.message,
+            },
+          });
+        } else {
+          console.warn('Store not available for dispatch - profile will update on next page load');
+        }
+      } catch (storeError) {
+        console.error('Error dispatching to Redux store:', storeError);
+        // Continue with the rest of the function even if store dispatch fails
+      }
+
+      // Update local storage cache of user data if it exists
+      try {
+        const authData = JSON.parse(localStorage.getItem('auth'));
+        if (authData && authData.userInfo) {
+          authData.userInfo.image = response.data.user.image;
+          authData.userInfo.userName = response.data.user.username;
+          authData.userInfo.email = response.data.user.email;
+          // Add timestamp to force image refresh on page reload
+          authData.userInfo.imageTimestamp = Date.now();
+          localStorage.setItem('auth', JSON.stringify(authData));
+        }
+      } catch (e) {
+        console.error('Error updating local storage:', e);
+      }
+
       return response.data;
     }
     
     return response.data;
   } catch (error) {
-    console.error('Error updating user:', error);
-    throw error; // Rethrow so the component can handle it
+    console.error('Error updating user:', error.response?.data || error.message || error);
+    throw error;
   }
 }
 

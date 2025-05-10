@@ -1,16 +1,33 @@
 import React from 'react';
 import moment from 'moment';
 import { FaRegCheckCircle } from 'react-icons/fa';
+
 const Friends = props => {
   const { fndInfo, msgInfo } = props.friend;
   const myInfo = props.myId;
   const activeUser = props.activeUser;
-  console.log(activeUser);
+
+  // Get current timestamp for cache busting
+  const imageTimestamp = Date.now();
+
+  // Function to handle image loading errors
+  const handleImageError = (e) => {
+    console.log('Friend image failed to load, retrying...');
+    // Add a small delay and retry with a new timestamp
+    setTimeout(() => {
+      e.target.src = `${import.meta.env.VITE_IMAGE_PATH}/${fndInfo.image}?v=${Date.now()}`;
+    }, 300);
+  };
+
   return (
     <div className="friend">
       <div className="friend-image">
         <div className="image">
-          <img src={`${import.meta.env.VITE_IMAGE_PATH}/${fndInfo.image}`} alt="" />
+          <img 
+            src={`${import.meta.env.VITE_IMAGE_PATH}/${fndInfo.image}?v=${imageTimestamp}`} 
+            alt="" 
+            onError={handleImageError}
+          />
           {activeUser && activeUser.length > 0 && activeUser.some(u => u.userId === fndInfo._id) ? (
             <div className="active_icon" />
           ) : (
@@ -78,7 +95,11 @@ const Friends = props => {
         {myInfo.id === msgInfo?.senderId ? (
           <div className="seen-unseen-icon">
             {msgInfo.status === 'seen' ? (
-              <img src={`${import.meta.env.VITE_IMAGE_PATH}/${fndInfo.image}`} alt="" />
+              <img 
+                src={`${import.meta.env.VITE_IMAGE_PATH}/${fndInfo.image}?v=${imageTimestamp}`} 
+                alt="" 
+                onError={handleImageError}
+              />
             ) : msgInfo.status === 'delivered' ? (
               <div className="delivered">
                 <FaRegCheckCircle />
