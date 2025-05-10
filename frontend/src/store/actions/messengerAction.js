@@ -1,5 +1,4 @@
 import instance from '../RestClient';
-import store from '../index';
 import {
   FRIEND_GET_SUCCESS,
   MESSAGE_GET_SUCCESS,
@@ -179,70 +178,20 @@ export const getTheme = () => async dispatch => {
     payload: { theme: theme ? theme : 'white' },
   });
 };
-export async function updateUserInfo(formData) {
-  try {
-    const token = localStorage.getItem('authToken');
-    const config = {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        // Don't set content-type here - FormData will set it automatically with the boundary
-      },
-    };
+export async function updateUserInfo({ userId, userName, email, password, image }) {
+  const formData = new FormData();
+  const token = localStorage.getItem('authToken');
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  };
+  formData.append('userId', userId);
+  if (userName) formData.append('userName', userName);
+  if (email) formData.append('email', email);
+  if (password) formData.append('password', password);
+  if (image) formData.append('image', image);
 
-    // Log form data for debugging (optional)
-    console.log('Form data being sent:', {
-      userId: formData.get('userId'),
-      userName: formData.get('userName'),
-      email: formData.get('email'),
-      hasPassword: !!formData.get('password'),
-      hasImage: !!formData.get('image'),
-    });
-
-    const response = await instance.post('/api/messenger/user-edit', formData, config);
-    console.log('Update response:', response.data);
-
-    if (response.data && response.data.success) {
-      // Safely dispatch to store if it exists
-      try {
-        if (store && typeof store.dispatch === 'function') {
-          store.dispatch({
-            type: 'USER_PROFILE_UPDATE',
-            payload: {
-              user: response.data.user,
-              message: response.data.message,
-            },
-          });
-        } else {
-          console.warn('Store not available for dispatch - profile will update on next page load');
-        }
-      } catch (storeError) {
-        console.error('Error dispatching to Redux store:', storeError);
-        // Continue with the rest of the function even if store dispatch fails
-      }
-
-      // Update local storage cache of user data if it exists
-      try {
-        const authData = JSON.parse(localStorage.getItem('auth'));
-        if (authData && authData.userInfo) {
-          authData.userInfo.image = response.data.user.image;
-          authData.userInfo.userName = response.data.user.username;
-          authData.userInfo.email = response.data.user.email;
-          // Add timestamp to force image refresh on page reload
-          authData.userInfo.imageTimestamp = Date.now();
-          localStorage.setItem('auth', JSON.stringify(authData));
-        }
-      } catch (e) {
-        console.error('Error updating local storage:', e);
-      }
-
-      return response.data;
-    }
-    
-    return response.data;
-  } catch (error) {
-    console.error('Error updating user:', error.response?.data || error.message || error);
-    throw error;
-  }
+  const response = await instance.post('/api/messenger/user-edit', formData, config);
+  console.log(response.data);
 }
 
 export const resetMessage = () => async dispatch => {

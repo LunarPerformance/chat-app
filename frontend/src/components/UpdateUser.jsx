@@ -37,7 +37,6 @@ const UpdateUser = ({ user }) => {
         setImage(null); // Optionally reset image input
       }
       setMessage(res.message || 'Update successful!');
-
       alert('Update successful!');
     } catch (err) {
       setMessage(err.response?.data?.error?.errorMessage?.[0]);
