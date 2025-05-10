@@ -88,7 +88,7 @@ const Messenger = () => {
 
   const handleGroupClick = groupInfo => {
     var groupChatCurrentId = localStorage.getItem('group-peer-object');
-    if (groupChatCurrentId !== groupInfo._id) {
+    if (groupChatCurrentId !== groupInfo._id || selectFriends === false) {
       dispatch(resetMessage());
       localStorage.setItem('group-peer-object', groupInfo._id);
       setCurrentGroup(groupInfo);
@@ -425,20 +425,20 @@ const Messenger = () => {
       }
     }
   }, [friends]);
-  // useEffect(() => {
-  //   if (groups && groups.length > 0) {
-  //     var groupChatCurrentId = localStorage.getItem('group-peer-object');
-  //     if (groupChatCurrentId === null || groupChatCurrentId === undefined) {
-  //       // setCurrentFriend(friends[0].fndInfo);
-  //       return;
-  //     } else {
-  //       var group = groups.filter(u => u.grdInfo._id === groupChatCurrentId)[0];
-  //       if (group != null || group != undefined) {
-  //         setCurrentGroup(group.grdInfo);
-  //       }
-  //     }
-  //   }
-  // }, [groups]);
+  useEffect(() => {
+    if (groups && groups.length > 0) {
+      var groupChatCurrentId = localStorage.getItem('group-peer-object');
+      if (groupChatCurrentId === null || groupChatCurrentId === undefined) {
+        // setCurrentFriend(friends[0].fndInfo);
+        return;
+      } else {
+        var group = groups.filter(u => u.grdInfo._id === groupChatCurrentId)[0];
+        if (group != null || group != undefined) {
+          setCurrentGroup(group.grdInfo);
+        }
+      }
+    }
+  }, [groups]);
   useEffect(() => {
     if (
       socketMessage &&
