@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { updateUserInfo } from '../store/actions/messengerAction';
 const UpdateUser = ({ user }) => {
   // Add fallback for empty user object
@@ -12,7 +11,6 @@ const UpdateUser = ({ user }) => {
   const [image, setImage] = useState(null);
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
-  const navigator = useNavigate();
   useEffect(() => {
     setUserName(user?.username || user?.userName || '');
     setEmail(user?.email || '');
@@ -33,7 +31,7 @@ const UpdateUser = ({ user }) => {
       // Update local state with new user info if available
       if (res && res.user) {
         setUserName(res.user.username || res.user.userName || '');
-        setEmail(res.user.emaßil || '');
+        setEmail(res.user.email || '');
         setImage(null); // Optionally reset image input
       }
       setMessage(res.message || 'Update successful!');

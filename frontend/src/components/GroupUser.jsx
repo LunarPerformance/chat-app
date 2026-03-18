@@ -3,11 +3,7 @@ import moment from 'moment';
 import { FaRegCheckCircle } from 'react-icons/fa';
 
 const GroupUser = props => {
-  const { myId, groups, activeUser, friends, msgInfo, grdInfo } = props;
-
-  // Check if the current user is a member of the group
-  const isUserMember =
-    groups && groups.members && groups.members.some(member => member.userId === myId.id);
+  const { myId, groups, activeUser, msgInfo, grdInfo } = props;
 
   // Find the most recent message in the group (if available)
   const lastMessage = groups.lastMessage || null;

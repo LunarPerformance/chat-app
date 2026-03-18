@@ -22,11 +22,6 @@ const Message = ({
     return friends.find(f => f.fndInfo?._id === senderId)?.fndInfo;
   };
 
-  // Get default avatar image
-  const getDefaultAvatar = () => {
-    return `${import.meta.env.VITE_IMAGE_PATH}/default.png`;
-  };
-
   return (
     <>
       <div className="message-show">

@@ -2,7 +2,7 @@ import React from 'react';
 import moment from 'moment';
 import { FaRegCheckCircle } from 'react-icons/fa';
 const GroupDisplay = props => {
-  const { fndInfo, msgInfo, friends, currentGroup, currentFriend } = props.friend;
+  const { fndInfo, msgInfo } = props.friend;
   const myInfo = props.myId;
   const activeUser = props.activeUser;
   console.log(activeUser);

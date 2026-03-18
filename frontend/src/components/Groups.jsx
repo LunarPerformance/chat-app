@@ -17,7 +17,6 @@ export const Groups = props => {
   // State for form validation
   const [errors, setErrors] = useState({});
   console.log(myInfo);
-  const myId = myInfo.id;
   // Handle search input change
   const handleSearch = e => {
     const searchValue = e.target.value.toLowerCase();
@@ -47,7 +46,7 @@ export const Groups = props => {
   // Handle form submission
   const handleCreateGroup = () => {
     dispatch(createGroup({ groupName, selectedFriends }));
-    dispatch(getUserGroups);
+    dispatch(getUserGroups());
     setDialogVisible(false);
 
     const newErrors = {};

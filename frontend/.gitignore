@@ -23,3 +23,7 @@ node_modules
 /public/image
 image
 package-log.json
+coverage
+test-reports
+test-report.html
+output.json

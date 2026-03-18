@@ -8,8 +8,6 @@ const MessageSend = ({
   sendMessage,
   inputHandle,
   newMessage,
-  sendMessageToGroup,
-  currentFriend,
 }) => {
   const emojis = [
     '🙂',
