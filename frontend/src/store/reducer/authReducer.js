@@ -44,7 +44,7 @@ export const authReducer = (state = authState, action) => {
       ...state,
       successMessage: payload.message,
       error: '',
-      authenticate: true,
+      authenticate: false,
       loading: false,
       myInfo: '',
     };

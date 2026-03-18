@@ -273,8 +273,8 @@ module.exports.deliverMessage = async (req, res) => {
 module.exports.logOutUser = async (req, res) => {
   console.log(await req.body);
   let userId = { _id: req.body._id };
-  const clearToken = await messageModel.findOneAndUpdate(userId, {
-    sessionToken: '',
+  const clearToken = await User.findOneAndUpdate(userId, {
+    tokenSession: '',
   });
   try {
     console.log(clearToken);

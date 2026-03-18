@@ -9,7 +9,7 @@ import {
 } from '../types/messengerTypes';
 
 // get a data friends
-export const getFriends = dispatch => async dispatch => {
+export const getFriends = () => async dispatch => {
   const token = localStorage.getItem('authToken');
   const config = {
     headers: { Authorization: `Bearer ${token}` },
@@ -22,7 +22,7 @@ export const getFriends = dispatch => async dispatch => {
       type: FRIEND_GET_SUCCESS,
       payload: response.data,
     });
-  } catch (error) {
+  } catch {
     // console.log(error);
     //   dispatch({
     //     error: error.response.data
@@ -43,7 +43,7 @@ export const messageSend = data => async dispatch => {
       type: MESSAGE_SEND_SUCCESS,
       payload: { message: response.data.message },
     });
-  } catch (error) {
+  } catch {
     // console.log(error);
     //   dispatch({
     //     error: error.response.data

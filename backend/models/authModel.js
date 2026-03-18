@@ -4,30 +4,30 @@ const registerModel = new Schema(
   {
     username: {
       type: String,
-      require: true,
+      required: true,
     },
     email: {
       type: String,
-      require: true,
+      required: true,
     },
     password: {
       type: String,
-      require: true,
-      selector: false,
+      required: true,
+      select: false,
     },
     image: {
       type: String,
-      require: true,
+      required: true,
     },
     tokenSession: {
       type: String,
-      require: false,
+      required: false,
       default: '',
     },
 
     isActive: {
       type: Boolean,
-      default: false,
+      default: true,
     },
   },
   { timestamps: true }

@@ -36,13 +36,12 @@ module.exports.userRegister = (req, res) => {
 
     if (!password) {
       error.push('Please provide your password');
-    }
-    if (password && confirmPassword && password !== confirmPassword) {
-      error.push('Your password and confirm password not match');
+    } else if (password.length < 8) {
+      error.push('Please provide  password must be 8 character ');
     }
 
-    if (password.length < 8) {
-      error.push('Please provide  password must be 8 character ');
+    if (password && confirmPassword && password !== confirmPassword) {
+      error.push('Your password and confirm password not match');
     }
 
     if (Object.keys(files).length === 0) {
@@ -91,7 +90,6 @@ module.exports.userRegister = (req, res) => {
                 email: email,
                 password: await bcrypt.hash(password, 10),
                 image: files.image.originalFilename,
-                isActive: false,
               });
 
               const result = await userCreate.save();
@@ -140,7 +138,7 @@ module.exports.userLogin = async (req, res) => {
     try {
       const checkUser = await registerModel.findOne({
         email: email,
-      });
+      }).select('+password');
 
       if (checkUser) {
         // Check if user account is active

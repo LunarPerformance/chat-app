@@ -8,7 +8,7 @@ const Login = () => {
   const alert = useAlert();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { loading, authenticate, error, successMessage, myInfo } = useSelector(state => state.auth);
+  const { authenticate, error, successMessage } = useSelector(state => state.auth);
   const [state, setState] = useState({
     email: '',
     password: '',

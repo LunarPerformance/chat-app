@@ -107,7 +107,7 @@ export const imageMessageSendGroup = data => async dispatch => {
   }
 };
 
-export const markGroupMessagesSeen = data => async dispatch => {
+export const markGroupMessagesSeen = data => async _dispatch => {
   const token = localStorage.getItem('authToken');
   const config = {
     headers: { Authorization: `Bearer ${token}` },

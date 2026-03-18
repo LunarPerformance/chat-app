@@ -12,7 +12,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { io } from 'socket.io-client';
 import toast, { Toaster } from 'react-hot-toast';
 import { MdGroupAdd } from 'react-icons/md';
-import { updateUserInfo } from '../store/actions/messengerAction';
 import {
   getFriends,
   getMessage,
@@ -42,7 +41,6 @@ const Messenger = () => {
   const [currentGroup, setCurrentGroup] = useState(' ');
   const [dialogVisible, setDialogVisible] = useState(false);
   const [selectFriends, setSelectFriends] = useState(false);
-  const [showGroup, setShowGroup] = useState(false);
 
   const [search, setSearch] = useState('');
   const [click, setClick] = useState(false);
@@ -52,7 +50,6 @@ const Messenger = () => {
   const [socketMessage, setSocketMessage] = useState('');
   const [socketTypingMessage, setSocketTypingMessage] = useState('');
   const [showProfileEdit, setShowProfileEdit] = useState(false);
-  const [showBackButton, setShowBackButton] = useState(false);
   const [viewMode, setViewMode] = useState('conversations'); // conversations, chat
   const dispatch = useDispatch();
   const scrollRef = useRef();
@@ -81,7 +78,6 @@ const Messenger = () => {
       // On mobile, switch to chat view
       if (window.innerWidth <= 768) {
         setViewMode('chat');
-        setShowBackButton(true);
       }
     }
   };
@@ -96,7 +92,6 @@ const Messenger = () => {
     // On mobile, switch to chat view
     if (window.innerWidth <= 768) {
       setViewMode('chat');
-      setShowBackButton(true);
     }
     // }
   };
@@ -118,7 +113,6 @@ const Messenger = () => {
 
   const handleBackClick = () => {
     setViewMode('conversations');
-    setShowBackButton(false);
   };
 
   useEffect(() => {
